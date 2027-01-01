@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 Chrome 擴充推薦</title>
+<meta name="description" content="每天一支高星數、高討論度的 Chrome 擴充推薦，附詳細說明、星等評價與商店連結。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f3ec; --paper2:#efe9dd; --ink:#1c1a17; --ink2:#5a554c; --line:#d8d0bf;
+  --accent:#9a3b26; --star:#b07d2b; --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:3px double var(--ink);padding:44px 0 26px;text-align:center}
+.kicker{letter-spacing:.42em;font-size:12px;color:var(--accent);font-weight:700;text-indent:.42em}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,58px);letter-spacing:.06em;margin:10px 0 8px}
+.sub{color:var(--ink2);font-size:15px}
+.meta{margin-top:16px;font-size:13px;color:var(--ink2);letter-spacing:.08em}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* latest */
+.latest{padding:40px 0 8px}
+.sec-label{display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:.34em;font-weight:700;color:var(--accent);margin-bottom:22px}
+.sec-label::after{content:"";flex:1;border-top:1px solid var(--line)}
+.latest-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start}
+.latest img.cover{width:100%;aspect-ratio:8/5;object-fit:cover;border:1px solid var(--line);display:block}
+.no{font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+.latest h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.25;margin:6px 0 10px}
+.cat{font-size:13px;letter-spacing:.2em;color:var(--ink2)}
+.stars{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+.star-row{position:relative;display:inline-block;font-size:19px;line-height:1;letter-spacing:2px;color:#cfc6b2}
+.star-row .fill{position:absolute;left:0;top:0;overflow:hidden;color:var(--star);white-space:nowrap}
+.star-num{font-weight:700;font-variant-numeric:tabular-nums}
+.star-sub{color:var(--ink2);font-size:14px}
+.desc{font-size:17px;margin-bottom:14px}
+.reason{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0;font-family:var(--serif);font-size:16px}
+.reason span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:700;margin-bottom:4px}
+.detail p{margin-bottom:12px;color:#33302a;font-size:15.5px}
+.store-link{display:inline-block;margin-top:10px;border:1px solid var(--ink);padding:9px 22px;text-decoration:none;font-size:14px;letter-spacing:.14em;font-weight:700;transition:background .2s,color .2s}
+.store-link:hover{background:var(--ink);color:var(--paper)}
+/* controls */
+.controls{position:sticky;top:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;z-index:10;margin-top:44px}
+.controls .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cats{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.cat-btn{border:1px solid var(--line);background:transparent;padding:6px 16px;font-family:var(--sans);font-size:14px;cursor:pointer;color:var(--ink2);border-radius:999px;transition:all .15s}
+.cat-btn:hover{border-color:var(--ink);color:var(--ink)}
+.cat-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search,.sort{border:1px solid var(--line);background:#fffdf8;padding:8px 14px;font-family:var(--sans);font-size:14px;color:var(--ink)}
+.search{width:190px}
+.search:focus,.sort:focus{outline:1px solid var(--accent);outline-offset:-1px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 32px;padding:44px 0 70px}
+.card{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
+.card .cover-wrap{overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
+.card img.cover{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;transition:transform .35s ease}
+.card:hover img.cover{transform:scale(1.025)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.35;margin:4px 0 2px}
+.card .desc{font-size:14.5px;color:#3a372f;margin-bottom:10px}
+.card .stars{margin:8px 0 10px}
+.card .star-row{font-size:16px}
+.card .detail{display:none;font-size:14.5px}
+.card.open .detail{display:block}
+.card .actions{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.toggle{background:none;border:none;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;padding:4px 0;letter-spacing:.06em}
+.toggle:hover{text-decoration:underline}
+.card .store-link{border:none;padding:4px 0;font-size:14px}
+.card .store-link:hover{background:none;color:var(--accent);text-decoration:underline}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:60px 0;font-family:var(--serif);font-size:18px}
+footer{border-top:3px double var(--ink);padding:30px 0 46px;text-align:center;color:var(--ink2);font-size:13.5px;line-height:2}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.latest-grid{grid-template-columns:1fr;gap:24px}}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;gap:38px}
+  .wrap{padding:0 18px}
+  header{padding:34px 0 20px}
+  .search{width:100%}
+  .controls .wrap{gap:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">DAILY SELECTION</div>
+    <h1>每日 Chrome 擴充推薦</h1>
+    <p class="sub">每天一支，挑討論度與評價都高的擴充，附詳細說明與星等。</p>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="latest" id="latest"></section>
+</main>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="cats" id="cats"></div>
+    <input class="search" id="search" type="search" placeholder="搜尋名稱…" aria-label="搜尋名稱">
+    <select class="sort" id="sort" aria-label="排序">
+      <option value="date-desc">日期：新到舊</option>
+      <option value="date-asc">日期：舊到新</option>
+      <option value="stars-desc">星數：高到低</option>
+      <option value="stars-asc">星數：低到高</option>
+    </select>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="grid" id="grid"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    星數、評價與使用者數為推薦當日於 Chrome 線上應用程式商店核對之數字，封面為各擴充官方商店截圖。<br>
+    每日早上 9:30 更新一支。
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let items=[],cat="全部",query="",sort="date-desc";
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function starsHTML(it){
+  const pct=Math.max(0,Math.min(100,it.stars/5*100));
+  return `<div class="stars"><span class="star-row">★★★★★<span class="fill" style="width:${pct}%">★★★★★</span></span>
+  <span class="star-num">${it.stars.toFixed(1)}</span>
+  <span class="star-sub">${esc(it.ratingsLabel||"")}・${esc(it.usersLabel||"")}</span></div>`;
+}
+function detailHTML(it){
+  return `<div class="detail">${(it.detail||"").split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+}
+function noOf(it){return "No."+String(items.indexOf(it)+1).padStart(2,"0")}
+
+function renderLatest(){
+  const it=items[items.length-1]; if(!it)return;
+  $("#latest").innerHTML=`
+    <div class="sec-label">最新推薦 LATEST</div>
+    <div class="latest-grid">
+      <img class="cover" src="${esc(it.cover)}" alt="${esc(it.name)} 官方截圖">
+      <div>
+        <div class="no">${noOf(it)}　${esc(it.date)}</div>
+        <h2>${esc(it.name)}</h2>
+        <div class="cat">${esc(it.category)}</div>
+        ${starsHTML(it)}
+        <p class="desc">${esc(it.description)}</p>
+        ${it.reason?`<div class="reason"><span>推薦理由</span>${esc(it.reason)}</div>`:""}
+        ${detailHTML(it)}
+        <a class="store-link" href="${esc(it.storeUrl)}" target="_blank" rel="noopener">前往 Chrome 商店 →</a>
+      </div>
+    </div>`;
+}
+
+function renderCats(){
+  const cats=["全部",...new Set(items.map(i=>i.category))];
+  $("#cats").innerHTML=cats.map(c=>`<button class="cat-btn${c===cat?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll(".cat-btn").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;renderCats();renderGrid()});
+}
+
+function renderGrid(){
+  let list=items.filter(it=>(cat==="全部"||it.category===cat)&&it.name.toLowerCase().includes(query));
+  const by={
+    "date-desc":(a,b)=>b.date.localeCompare(a.date),
+    "date-asc":(a,b)=>a.date.localeCompare(b.date),
+    "stars-desc":(a,b)=>b.stars-a.stars||b.date.localeCompare(a.date),
+    "stars-asc":(a,b)=>a.stars-b.stars||b.date.localeCompare(a.date)
+  };
+  list=[...list].sort(by[sort]);
+  $("#grid").innerHTML=list.length?list.map(it=>`
+    <article class="card">
+      <div class="cover-wrap"><img class="cover" loading="lazy" src="${esc(it.cover)}" alt="${esc(it.name)} 官方截圖"></div>
+      <div class="top"><span class="no">${noOf(it)}</span><span class="cat">${esc(it.date)}・${esc(it.category)}</span></div>
+      <h3>${esc(it.name)}</h3>
+      ${starsHTML(it)}
+      <p class="desc">${esc(it.description)}</p>
+      ${detailHTML(it)}
+      <div class="actions">
+        <button class="toggle">詳細說明 ＋</button>
+        <a class="store-link" href="${esc(it.storeUrl)}" target="_blank" rel="noopener">Chrome 商店 →</a>
+      </div>
+    </article>`).join("")
+    :`<div class="empty">找不到符合的擴充，換個關鍵字試試。</div>`;
+  document.querySelectorAll(".card .toggle").forEach(btn=>{
+    btn.onclick=()=>{
+      const card=btn.closest(".card"),open=card.classList.toggle("open");
+      btn.textContent=open?"收起說明 －":"詳細說明 ＋";
+    };
+  });
+}
+
+fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
+  items=(data.items||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+  $("#meta").innerHTML=`已累積 <b>${items.length}</b> 支　・　最新一支 <b>${esc(items[items.length-1]?.date||"")}</b>`;
+  renderLatest();renderCats();renderGrid();
+}).catch(()=>{
+  $("#latest").innerHTML=`<div class="empty">資料載入失敗，請稍後重新整理。</div>`;
+});
+$("#search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid()});
+$("#sort").addEventListener("change",e=>{sort=e.target.value;renderGrid()});
+</script>
+</body>
+</html>
